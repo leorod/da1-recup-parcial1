@@ -25,7 +25,7 @@ class PanelModel(app: Application) : AndroidViewModel(app) {
 
     init { load(false) }
 
-    fun inspect(robot: Robot) = current.update { it.copy(detail = robot) }
+    fun inspect(robot: Robot) = current.update { it.copy(selectedId = robot.id) }
 
     fun setLowBatteryOnly(enabled: Boolean) = current.update { it.copy(lowBatteryOnly = enabled) }
 
@@ -35,7 +35,13 @@ class PanelModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             try {
                 val rows = withContext(Dispatchers.IO) { if (remote) refreshFleet() else getLocalFleet() }
-                current.update { it.copy(rows = rows, status = if (remote) "Actualización recibida" else "Copia local") }
+                current.update { state ->
+                    state.copy(
+                        rows = rows,
+                        selectedId = state.selectedId?.takeIf { id -> rows.any { it.id == id } },
+                        status = if (remote) "Actualización recibida" else "Copia local"
+                    )
+                }
             } catch (cancel: CancellationException) {
                 throw cancel
             } catch (error: Exception) {

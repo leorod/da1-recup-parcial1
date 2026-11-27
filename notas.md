@@ -16,3 +16,10 @@
 
 - Filtro agregado en memoria en el state del Composable. La llamada al Repository siempre trae todos los robots, el filtro se hace localmente e independientemente del estado de red. Considero que no tendría sentido agregar el filtro en la llamada remota en este caso debido al volumen de los datos, la cantidad de robots siempre va a ser acotada, si se tratara de otro modelo de datos más grande como un catalogo de productos sí correspondería aplicar una estrategia distinta.
 
+# Consigna 2
+
+- PanelState ahora en vez de guardar el objeto entero del Robot seleccionado, guarda una referencia al ID del robot, y para ver el detalle se busca el robot correspondiente en la lista disponible, de forma tal que si el robot seleccionado no está en la ronda actual, no se muestre más.
+
+# Consigna 3
+
+- 
