@@ -11,7 +11,12 @@ import ar.edu.anden.domain.model.Robot
 import ar.edu.anden.presentation.viewmodel.PanelState
 
 @Composable
-fun Board(state: PanelState, refresh: () -> Unit, inspect: (Robot) -> Unit) {
+fun Board(
+    state: PanelState,
+    refresh: () -> Unit,
+    inspect: (Robot) -> Unit,
+    setLowBatteryOnly: (Boolean) -> Unit
+) {
     MaterialTheme {
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -29,8 +34,15 @@ fun Board(state: PanelState, refresh: () -> Unit, inspect: (Robot) -> Unit) {
                     }
                 }
             }
-            item { Text("Unidades (${state.rows.size})", style = MaterialTheme.typography.titleMedium) }
-            items(state.rows, key = { it.id }) { robot ->
+            item {
+                FilterChip(
+                    selected = state.lowBatteryOnly,
+                    onClick = { setLowBatteryOnly(!state.lowBatteryOnly) },
+                    label = { Text("Solo batería baja") }
+                )
+            }
+            item { Text("Unidades (${state.visibleRows.size})", style = MaterialTheme.typography.titleMedium) }
+            items(state.visibleRows, key = { it.id }) { robot ->
                 OutlinedButton(onClick = { inspect(robot) }, modifier = Modifier.fillMaxWidth()) {
                     Text("${robot.id} · ${robot.sector} · ${robot.battery}%")
                 }

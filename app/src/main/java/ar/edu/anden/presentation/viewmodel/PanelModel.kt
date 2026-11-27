@@ -27,6 +27,8 @@ class PanelModel(app: Application) : AndroidViewModel(app) {
 
     fun inspect(robot: Robot) = current.update { it.copy(detail = robot) }
 
+    fun setLowBatteryOnly(enabled: Boolean) = current.update { it.copy(lowBatteryOnly = enabled) }
+
     fun load(remote: Boolean) {
         if (current.value.busy) return
         current.update { it.copy(busy = true) }

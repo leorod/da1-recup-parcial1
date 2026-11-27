@@ -11,3 +11,8 @@
     - `presentation`:
       - `viewmodel` contiene PanelModel y PanelState (antes todo junto en PanelModel)
       - `ui` con el activity y el composable Board 
+
+# Consigna 1
+
+- Filtro agregado en memoria en el state del Composable. La llamada al Repository siempre trae todos los robots, el filtro se hace localmente e independientemente del estado de red. Considero que no tendría sentido agregar el filtro en la llamada remota en este caso debido al volumen de los datos, la cantidad de robots siempre va a ser acotada, si se tratara de otro modelo de datos más grande como un catalogo de productos sí correspondería aplicar una estrategia distinta.
+
