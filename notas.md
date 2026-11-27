@@ -23,3 +23,7 @@
 # Consigna 3
 
 - Se persiste la revisión en una tabla SQLite aparte (reviewed, con el ID del Robot como primary key e INSERT OR IGNORE para que marcar dos veces sea idempotente), separada de fleet porque esta se reemplaza completa en cada actualización y borraría la marca. PanelState mantiene el set reviewedIds, cargado al iniciar y actualizado tras escribir en disco.
+
+# Consigna 4
+
+- Agregado `data/FleetRound.kt` con la función validateRound para validar las rondas, si algún robot tiene un valor fuera del rango válido de batería se lanza `InvalidRoundException` que es catcheada en el ViewModel para mostrar el error en el texto de status.

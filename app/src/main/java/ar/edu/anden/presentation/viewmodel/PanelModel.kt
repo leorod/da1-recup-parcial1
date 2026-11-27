@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import ar.edu.anden.data.repository.FleetRepositoryImpl
+import ar.edu.anden.domain.model.InvalidRoundException
 import ar.edu.anden.domain.model.Robot
 import ar.edu.anden.domain.repository.FleetRepository
 import ar.edu.anden.domain.usecase.GetLocalFleetUseCase
@@ -77,6 +78,13 @@ class PanelModel(app: Application) : AndroidViewModel(app) {
                 }
             } catch (cancel: CancellationException) {
                 throw cancel
+            } catch (invalid: InvalidRoundException) {
+                current.update {
+                    it.copy(
+                        status = "Ronda rechazada: la batería de ${invalid.robotId} es ${invalid.battery}% " +
+                            "(debe estar entre 0 y 100). Se conserva la última copia válida."
+                    )
+                }
             } catch (error: Exception) {
                 current.update { it.copy(status = "Lectura fallida. Podés reintentar.") }
             } finally {

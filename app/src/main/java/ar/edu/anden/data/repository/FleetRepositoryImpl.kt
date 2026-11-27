@@ -4,6 +4,7 @@ import android.content.Context
 import ar.edu.anden.data.local.FleetStore
 import ar.edu.anden.data.remote.FleetApi
 import ar.edu.anden.domain.model.Robot
+import ar.edu.anden.domain.model.validateRound
 import ar.edu.anden.domain.repository.FleetRepository
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -15,7 +16,9 @@ class FleetRepositoryImpl(context: Context) : FleetRepository {
 
     override fun local(): List<Robot> = store.read()
     override suspend fun refresh(): List<Robot> {
-        store.replace(api.read())
+        val round = api.read()
+        validateRound(round)
+        store.replace(round)
         return local()
     }
     override fun reviewedIds(): Set<String> = store.readReviewedIds()
