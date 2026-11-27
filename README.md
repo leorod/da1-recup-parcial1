@@ -1,5 +1,11 @@
 # Andén | Puesto móvil de inspección
 
+## Alumno y entrega
+Leonardo Rodríguez - LU1048084
+> Notas de la implementación y decisiones de arquitectura incluidas en [notas.md](./notas.md)
+
+---
+
 Un operador consulta la última ronda de robots de servicio y abre una ficha. El acelerómetro mide la orientación del teléfono que lleva el operador. La flota es simulada.
 
 ## Preparación anterior al examen

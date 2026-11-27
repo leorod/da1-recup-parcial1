@@ -1,4 +1,4 @@
-package ar.edu.anden
+package ar.edu.anden.presentation.ui
 
 import android.hardware.Sensor
 import android.hardware.SensorEvent
@@ -10,6 +10,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ar.edu.anden.R
+import ar.edu.anden.presentation.viewmodel.PanelModel
 import kotlin.math.atan2
 import kotlin.math.hypot
 import kotlin.math.roundToInt

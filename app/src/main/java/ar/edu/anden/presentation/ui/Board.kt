@@ -1,4 +1,4 @@
-package ar.edu.anden
+package ar.edu.anden.presentation.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -7,6 +7,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import ar.edu.anden.domain.model.Robot
+import ar.edu.anden.presentation.viewmodel.PanelState
 
 @Composable
 fun Board(state: PanelState, refresh: () -> Unit, inspect: (Robot) -> Unit) {

@@ -1,8 +1,13 @@
-package ar.edu.anden
+package ar.edu.anden.presentation.viewmodel
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import ar.edu.anden.data.repository.FleetRepositoryImpl
+import ar.edu.anden.domain.model.Robot
+import ar.edu.anden.domain.repository.FleetRepository
+import ar.edu.anden.domain.usecase.GetLocalFleetUseCase
+import ar.edu.anden.domain.usecase.RefreshFleetUseCase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,15 +16,10 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-data class PanelState(
-    val rows: List<Robot> = emptyList(),
-    val detail: Robot? = null,
-    val busy: Boolean = false,
-    val status: String = ""
-)
-
 class PanelModel(app: Application) : AndroidViewModel(app) {
-    private val repo = FleetRepository(app)
+    private val repo: FleetRepository = FleetRepositoryImpl(app)
+    private val getLocalFleet = GetLocalFleetUseCase(repo)
+    private val refreshFleet = RefreshFleetUseCase(repo)
     private val current = MutableStateFlow(PanelState())
     val state = current.asStateFlow()
 
@@ -32,7 +32,7 @@ class PanelModel(app: Application) : AndroidViewModel(app) {
         current.update { it.copy(busy = true) }
         viewModelScope.launch {
             try {
-                val rows = withContext(Dispatchers.IO) { if (remote) repo.refresh() else repo.local() }
+                val rows = withContext(Dispatchers.IO) { if (remote) refreshFleet() else getLocalFleet() }
                 current.update { it.copy(rows = rows, status = if (remote) "Actualización recibida" else "Copia local") }
             } catch (cancel: CancellationException) {
                 throw cancel
