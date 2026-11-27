@@ -7,7 +7,8 @@ data class PanelState(
     val selectedId: String? = null,
     val busy: Boolean = false,
     val status: String = "",
-    val lowBatteryOnly: Boolean = false
+    val lowBatteryOnly: Boolean = false,
+    val reviewedIds: Set<String> = emptySet()
 ) {
     val detail: Robot?
         get() = selectedId?.let { id -> rows.firstOrNull { it.id == id } }

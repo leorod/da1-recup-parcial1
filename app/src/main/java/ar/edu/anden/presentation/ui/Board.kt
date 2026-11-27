@@ -15,7 +15,8 @@ fun Board(
     state: PanelState,
     refresh: () -> Unit,
     inspect: (Robot) -> Unit,
-    setLowBatteryOnly: (Boolean) -> Unit
+    setLowBatteryOnly: (Boolean) -> Unit,
+    markReviewed: (String) -> Unit
 ) {
     MaterialTheme {
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp),
@@ -30,6 +31,11 @@ fun Board(
                         Column(Modifier.padding(12.dp)) {
                             Text("Ficha · ${robot.id}", style = MaterialTheme.typography.titleLarge)
                             Text("${robot.sector} · Batería ${robot.battery}%")
+                            if (robot.id in state.reviewedIds) {
+                                Text("Revisada ✔", style = MaterialTheme.typography.titleMedium)
+                            } else {
+                                Button(onClick = { markReviewed(robot.id) }) { Text("Marcar como revisada") }
+                            }
                         }
                     }
                 }

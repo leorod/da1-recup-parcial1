@@ -30,7 +30,8 @@ class PanelActivity : ComponentActivity(), SensorEventListener {
                 model.state.collectAsStateWithLifecycle().value,
                 { model.load(true) },
                 model::inspect,
-                model::setLowBatteryOnly
+                model::setLowBatteryOnly,
+                model::markReviewed
             )
         }
     }

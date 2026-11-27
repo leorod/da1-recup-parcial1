@@ -22,4 +22,4 @@
 
 # Consigna 3
 
-- 
+- Se persiste la revisión en una tabla SQLite aparte (reviewed, con el ID del Robot como primary key e INSERT OR IGNORE para que marcar dos veces sea idempotente), separada de fleet porque esta se reemplaza completa en cada actualización y borraría la marca. PanelState mantiene el set reviewedIds, cargado al iniciar y actualizado tras escribir en disco.

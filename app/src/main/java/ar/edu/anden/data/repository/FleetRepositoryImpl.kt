@@ -18,5 +18,7 @@ class FleetRepositoryImpl(context: Context) : FleetRepository {
         store.replace(api.read())
         return local()
     }
+    override fun reviewedIds(): Set<String> = store.readReviewedIds()
+    override fun markReviewed(id: String) = store.markReviewed(id)
     override fun close() = store.close()
 }

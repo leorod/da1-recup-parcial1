@@ -7,6 +7,8 @@ import ar.edu.anden.data.repository.FleetRepositoryImpl
 import ar.edu.anden.domain.model.Robot
 import ar.edu.anden.domain.repository.FleetRepository
 import ar.edu.anden.domain.usecase.GetLocalFleetUseCase
+import ar.edu.anden.domain.usecase.GetReviewedIdsUseCase
+import ar.edu.anden.domain.usecase.MarkReviewedUseCase
 import ar.edu.anden.domain.usecase.RefreshFleetUseCase
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -20,10 +22,41 @@ class PanelModel(app: Application) : AndroidViewModel(app) {
     private val repo: FleetRepository = FleetRepositoryImpl(app)
     private val getLocalFleet = GetLocalFleetUseCase(repo)
     private val refreshFleet = RefreshFleetUseCase(repo)
+    private val getReviewedIds = GetReviewedIdsUseCase(repo)
+    private val markReviewedUseCase = MarkReviewedUseCase(repo)
     private val current = MutableStateFlow(PanelState())
     val state = current.asStateFlow()
 
-    init { load(false) }
+    init {
+        load(false)
+        loadReviewed()
+    }
+
+    private fun loadReviewed() {
+        viewModelScope.launch {
+            try {
+                val ids = withContext(Dispatchers.IO) { getReviewedIds() }
+                current.update { it.copy(reviewedIds = it.reviewedIds + ids) }
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (error: Exception) {
+                current.update { it.copy(status = "No se pudieron leer las revisiones.") }
+            }
+        }
+    }
+
+    fun markReviewed(id: String) {
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) { markReviewedUseCase(id) }
+                current.update { it.copy(reviewedIds = it.reviewedIds + id) }
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (error: Exception) {
+                current.update { it.copy(status = "No se pudo guardar la revisión. Podés reintentar.") }
+            }
+        }
+    }
 
     fun inspect(robot: Robot) = current.update { it.copy(selectedId = robot.id) }
 
